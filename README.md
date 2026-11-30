@@ -1,56 +1,49 @@
-# Welcome to your Expo app 👋
+# Cesta Duo para React Native
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+1. SEMPRE EXECUTAR TODOS OS TESTES, ANTES DE DIZER QUE ESTÁ PRONTO
+2. Se não conseguir ou não soubre, pare e me avide. Não mexa no que já está funcionando só para uma parte rodar.
+3. Rode os testes e lint antes de dizer que terminou. Se falhar, me mostre o erro.
+4. Mude só o necessário para a tarefa. Quer refatorar algo? Pergunte antes.
+5. Siga as pastas, os nomes e as bibliotecas que o projeto já usa. Dependência nova, só perguntando antes.
+6. Config local e arquivos de ambiente (.env, .env.local) nunca entram no commit.
+   6.1 Mudanças de config no diff: me avide antes.
+   6.2 Migration, scherma e dados de produção: Só com o meu Ok.
+7. Nunca utuiliza nenhuma bilbioteca que esteja em RC.
+8. Nunca troque as extensões do projeto.
 
-## Get started
+Aplicativo Expo para listas de compras compartilhadas entre duas pessoas, com sincronização em tempo real e edição de itens offline. Este repositório migra para mobile o projeto Vue em `../cesta-duo`; a API existente continua sendo a fonte da verdade.
 
-1. Install dependencies
+## Documentação
 
-   ```bash
-   npm install
-   ```
+- [Produto](docs/PRD.md)
+- [Arquitetura](docs/ARCHITECTURE.md)
+- [Design](docs/DESIGN.md)
+- [Regras de desenvolvimento](docs/RULES.md)
+- [Plano de trabalho](docs/TASKS.md)
 
-2. Start the app
+As regras do app Vue são a referência funcional. Decisões específicas da implementação nativa estão marcadas como propostas.
 
-   ```bash
-   npx expo start
-   ```
+## Estado atual
 
-In the output, you'll find options to open the app in a
+O projeto é um scaffold Expo SDK 58 com React Native 0.88, TypeScript strict e Expo Router. Ainda não implementa as funcionalidades do Cesta Duo: não há cliente da API, autenticação guest, Socket.IO, persistência de listas ou fila offline.
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## Desenvolvimento
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+Não há `bun.lock`; use npm:
 
 ```bash
-npm run reset-project
+npm install
+npx expo start
+npx expo lint
+npx tsc --noEmit
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+Instale bibliotecas compatíveis com Expo usando `npx expo install <pacote>`. Módulos nativos fora do Expo Go exigem development build.
 
-### Other setup steps
+## Origem
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+A especificação detalhada original está em `../cesta-duo/docs/`. Mudanças de produto devem manter ambos os projetos alinhados ou registrar a divergência.
 
-## Learn more
+## Referências de tela
 
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+A pasta `screenshot/` contém seis referências dark para Home, lista ativa, adicionar item, compartilhamento, finalização e lista concluída. A interpretação e os estados não ilustrados estão em [Design](docs/DESIGN.md).
