@@ -6,7 +6,8 @@ import { useEffect, useRef, useState } from 'react';
 import { Alert, Modal, Pressable, Share, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { listsApi, type CreateItemInput, type ListSummary, type ShoppingItem } from '@/api/lists';
+import { listsApi } from '@/api/lists';
+import type { CreateItemInput, ListSummary, ShoppingItem } from '@/api/list.types';
 import { ItemSheet } from '@/features/items/item-sheet';
 import { ListDetailView } from '@/features/lists/list-detail-view';
 import { applyPendingOperations, type PendingItemOperation } from '@/domain/offline-list';

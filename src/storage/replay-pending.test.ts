@@ -1,4 +1,4 @@
-import type { ListDetail } from '@/api/lists';
+import type { ListDetail } from '@/api/list.types';
 import type { PendingItemOperation } from '@/domain/offline-list';
 import { replayPending } from './replay-pending';
 

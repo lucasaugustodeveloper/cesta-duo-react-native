@@ -6,7 +6,7 @@ import { useState } from 'react';
 import { Text } from 'react-native';
 
 import HomeScreen from '@/app/index';
-import type { ListSummary } from '@/api/lists';
+import type { ListSummary } from '@/api/list.types';
 import ListDetailScreen from '@/features/lists/list-detail-screen';
 import NewListScreen from '@/features/lists/new-list-screen';
 

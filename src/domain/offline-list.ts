@@ -1,4 +1,4 @@
-import type { CreateItemInput, ListDetail, ShoppingItem, UpdateItemInput } from '@/api/lists';
+import type { CreateItemInput, ListDetail, ShoppingItem, UpdateItemInput } from '@/api/list.types';
 import { lineEstimateCents } from './shopping-items';
 
 export type PendingItemOperation =

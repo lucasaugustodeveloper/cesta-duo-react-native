@@ -1,5 +1,5 @@
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import type { ListDetail, ShoppingItem } from '@/api/lists';
+import type { ListDetail, ShoppingItem } from '@/api/list.types';
 import { formatBRL, groupItemsByCategory, lineEstimateCents } from '@/domain/shopping-items';
 import { colors, radius, spacing, touchTarget } from '@/theme/tokens';
 

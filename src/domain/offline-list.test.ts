@@ -1,4 +1,4 @@
-import type { ListDetail } from '@/api/lists';
+import type { ListDetail } from '@/api/list.types';
 import { applyPendingOperations, type PendingItemOperation } from './offline-list';
 
 const list: ListDetail = {

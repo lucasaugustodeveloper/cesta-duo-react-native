@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Alert, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import type { ShoppingItem, CreateItemInput } from '@/api/lists';
+import type { ShoppingItem, CreateItemInput } from '@/api/list.types';
 import { categories, formatBRL, lineEstimateCents, parsePriceCents, parseQuantityMilli, validateItemDraft, type CategoryId, type ItemDraft } from '@/domain/shopping-items';
 import { colors, radius, spacing, touchTarget } from '@/theme/tokens';
 

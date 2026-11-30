@@ -1,4 +1,5 @@
-import type { listsApi, ListDetail } from '@/api/lists';
+import type { ListDetail } from '@/api/list.types';
+import type { listsApi } from '@/api/lists';
 import type { PendingItemOperation } from '@/domain/offline-list';
 
 type ReplayApi = Pick<typeof listsApi, 'createItem' | 'updateItem' | 'deleteItem' | 'get'>;

@@ -1,5 +1,5 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
-import type { ListDetail } from '@/api/lists';
+import type { ListDetail } from '@/api/list.types';
 import { ListDetailView } from './list-detail-view';
 
 const list: ListDetail = {

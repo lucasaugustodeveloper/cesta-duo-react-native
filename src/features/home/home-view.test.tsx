@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
 
-import type { ListSummary } from '@/api/lists';
+import type { ListSummary } from '@/api/list.types';
 import { HomeView } from './home-view';
 
 const active: ListSummary = {

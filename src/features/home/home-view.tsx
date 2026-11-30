@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import type { ListSummary } from '@/api/lists';
+import type { ListSummary } from '@/api/list.types';
 import { groupListsByStatus } from '@/domain/home-ordering';
 import { colors, radius, spacing, touchTarget, typography } from '@/theme/tokens';
 

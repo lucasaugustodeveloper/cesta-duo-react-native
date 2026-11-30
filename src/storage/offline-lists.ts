@@ -1,6 +1,6 @@
 import * as SQLite from 'expo-sqlite';
 import { Platform } from 'react-native';
-import type { ListDetail, ListSummary } from '@/api/lists';
+import type { ListDetail, ListSummary } from '@/api/list.types';
 import type { PendingItemOperation } from '@/domain/offline-list';
 
 type Db = Awaited<ReturnType<typeof SQLite.openDatabaseAsync>>;
