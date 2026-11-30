@@ -12,6 +12,20 @@ Expo SDK 58, React Native 0.88.1, React 19.3, TypeScript strict e Expo Router. E
 - Ao conectar ou voltar ao primeiro plano, buscar estado completo e reconciliar eventos.
 - Separar domínio, API, persistência, sincronização e UI. Rotas coordenam tela e navegação.
 
+## Stack definida
+
+- **Dados remotos:** TanStack Query para consultas, cache em memória, invalidação e estados de mutação. Não manter cópias paralelas dos mesmos dados em uma store global.
+- **HTTP:** adaptador em `src/api/` usando `ky`, com URL configurável, timeout, autenticação e conversão de erros; componentes não chamam a rede diretamente.
+- **Contratos e validação:** Zod para validar entradas e respostas nos limites da aplicação; regras de negócio e tipos centrais permanecem em `src/domain/` e compatíveis com Vue/API.
+- **Formulários:** React Hook Form para estado, validação e submissão de formulários de lista e item; regras puras seguem no domínio.
+- **Tempo real:** `socket.io-client` encapsulado em `src/realtime/`; eventos atualizam ou invalidam consultas TanStack Query após validação e deduplicação.
+- **Identidade:** `expo-secure-store` para o `deviceToken`, nunca SQLite ou logs.
+- **Persistência offline:** `expo-sqlite` para snapshot e outbox persistentes; entra na Fase 3. Na Fase 1, o cache remoto é em memória e a API é a fonte persistente.
+- **Conectividade e IDs:** `@react-native-community/netinfo` para estado de rede; `expo-crypto` para IDs de itens/operações idempotentes quando exigidos pelo contrato.
+- **UI:** componentes React Native nativos e tokens existentes. Não adotar Tailwind, biblioteca de componentes ou store global nesta etapa.
+
+Dependências Expo nativas devem ser instaladas com `npx expo install` e conferidas para SDK 58/Expo Go. As bibliotecas JavaScript devem ter versões compatíveis com React Native 0.88.1. Nenhuma dependência é considerada instalada só por estar definida neste documento.
+
 ## Estrutura alvo
 
 ```text
@@ -36,7 +50,7 @@ Estrutura proposta, a refinar no primeiro vertical slice.
 
 Manter compatibilidade com `../cesta-duo/src/domain/` e com a API. Domínio: lista (ID, nome, status, criador, membros, datas e itens); item (ID cliente, nome, categoria, UN/KG, quantidade em milésimos, preço em centavos opcional, notas, marcado e datas); finalização (data e snapshot); operação pendente (ID idempotente, lista, tipo, payload e ordem local).
 
-Persistir listas, snapshot e outbox em SQLite no dispositivo. Guardar `deviceToken` em armazenamento seguro do sistema, separado do SQLite. Nunca registrar tokens, Authorization ou payload sensível. Selecionar módulos compatíveis com SDK 58 e Expo Go; migrar para development build se necessário.
+Na Fase 3, persistir listas, snapshot e outbox em SQLite no dispositivo. Guardar `deviceToken` em armazenamento seguro do sistema, separado do SQLite. Nunca registrar tokens, Authorization ou payload sensível. Selecionar módulos compatíveis com SDK 58 e Expo Go; migrar para development build se necessário.
 
 Não alterar o backend. Base URL de produção documentada: `https://cesta-duo-api.onrender.com`; desenvolvimento local: `http://localhost:3001` (em aparelho físico, usar endereço de rede acessível).
 
