@@ -21,6 +21,15 @@ jest.mock('@/api/lists', () => ({ listsApi: {
 jest.mock('@react-native-community/netinfo', () => ({
   __esModule: true, default: { addEventListener: () => () => {} },
 }));
+jest.mock('@/storage/offline-lists', () => ({
+  readSnapshot: async () => null,
+  writeSnapshot: async () => {},
+  readPending: async () => [],
+  enqueueOperation: async () => {},
+  removeOperation: async () => {},
+  readHomeSnapshot: async () => null,
+  writeHomeSnapshot: async () => {},
+}));
 
 const active: ListSummary = {
   id: '7b73968a-4aa8-462a-83b7-10dfce0a8915', name: 'Feira', shareToken: 'a',

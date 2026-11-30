@@ -2,6 +2,23 @@ import * as SecureStore from 'expo-secure-store';
 import ky, { HTTPError } from 'ky';
 import { Platform } from 'react-native';
 import { z } from 'zod';
+import type { CategoryId, ItemUnit } from '@/domain/shopping-items';
+
+const categorySchema = z.enum(['frutas', 'verduras', 'laticinios', 'carnes', 'padaria', 'bebidas', 'limpeza', 'congelados', 'lanches', 'outros']);
+
+const itemSchema = z.object({
+  id: z.uuid(), listId: z.uuid(), name: z.string(), qtyMilli: z.number().int().nonnegative(),
+  unit: z.enum(['UN', 'KG']), unitPriceCents: z.number().int().positive().nullable(),
+  category: categorySchema, notes: z.string().nullable(), checked: z.boolean(),
+  createdAt: z.iso.datetime(), updatedAt: z.iso.datetime(),
+});
+
+export type ShoppingItem = z.infer<typeof itemSchema>;
+export interface CreateItemInput {
+  id: string; name: string; qtyMilli: number; unit: ItemUnit;
+  unitPriceCents: number | null; category: CategoryId; notes: string | null;
+}
+export type UpdateItemInput = Partial<Omit<CreateItemInput, 'id'>> & { checked?: boolean };
 
 const listSummarySchema = z.object({
   id: z.uuid(),
@@ -19,11 +36,7 @@ const listSummarySchema = z.object({
 });
 
 const listDetailSchema = listSummarySchema.extend({
-  items: z.array(z.object({
-    id: z.uuid(), name: z.string(), qtyMilli: z.number().int().nonnegative(),
-    unit: z.enum(['UN', 'KG']), unitPriceCents: z.number().int().nonnegative().nullable(),
-    checked: z.boolean(),
-  })),
+  items: z.array(itemSchema),
 });
 
 export type ListSummary = z.infer<typeof listSummarySchema>;
@@ -90,14 +103,16 @@ export function createListsApi({
     return tokenPromise;
   }
 
-  async function request<T>(method: 'get' | 'post', path: string, schema: z.ZodType<T>, body?: unknown): Promise<T> {
+  async function request<T>(method: 'get' | 'post' | 'patch' | 'delete', path: string, schema: z.ZodType<T> | null, body?: unknown): Promise<T> {
     try {
       const token = await ensureToken();
       const response = await http[method](path, {
         headers: { Authorization: `Bearer ${token}` },
         ...(body === undefined ? {} : { json: body }),
-      }).json();
-      const parsed = schema.safeParse(response);
+      });
+      if (!schema) return undefined as T;
+      const data = await response.json();
+      const parsed = schema.safeParse(data);
       if (!parsed.success) throw new ApiError('INVALID_RESPONSE', 'Resposta da API inválida.');
       return parsed.data;
     } catch (error) {
@@ -128,6 +143,10 @@ export function createListsApi({
     list: () => request('get', 'lists', z.array(listSummarySchema)),
     get: (id: string) => request('get', `lists/${encodeURIComponent(id)}`, listDetailSchema),
     create: (name: string) => request('post', 'lists', listSummarySchema, { name }),
+    createItem: (listId: string, input: CreateItemInput) => request('post', `lists/${encodeURIComponent(listId)}/items`, itemSchema, input),
+    updateItem: (listId: string, itemId: string, input: UpdateItemInput) => request('patch', `lists/${encodeURIComponent(listId)}/items/${encodeURIComponent(itemId)}`, itemSchema, input),
+    deleteItem: (listId: string, itemId: string) => request<void>('delete', `lists/${encodeURIComponent(listId)}/items/${encodeURIComponent(itemId)}`, null),
+    finalize: (listId: string) => request('post', `lists/${encodeURIComponent(listId)}/finalize`, listSummarySchema),
   };
 }
 

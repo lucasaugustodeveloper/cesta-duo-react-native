@@ -96,4 +96,48 @@ describe('createListsApi', () => {
     await expect(api.list()).rejects.toMatchObject({ code: 'UNAUTHORIZED', status: 401 });
     expect(remove).toHaveBeenCalledTimes(1);
   });
+
+  it('preserves item fields required by category grouping and editing', async () => {
+    const item = {
+      id: 'a850fb88-964f-4efe-9ba2-4c8a3610b01c', listId: list.id,
+      name: 'Pão', qtyMilli: 2000, unit: 'UN', unitPriceCents: 350,
+      category: 'padaria', notes: 'Integral', checked: false,
+      createdAt: list.createdAt, updatedAt: list.updatedAt,
+    };
+    const api = createListsApi({
+      baseUrl: 'https://api.example.test',
+      tokenStore: { get: async () => 'secret', set: async () => {}, remove: async () => {} },
+      fetch: async () => Response.json({ ...list, items: [item] }),
+    });
+    await expect(api.get(list.id)).resolves.toMatchObject({ items: [item] });
+  });
+
+  it('sends item mutations and finalization to the existing API routes', async () => {
+    const itemId = 'a850fb88-964f-4efe-9ba2-4c8a3610b01c';
+    const item = { id: itemId, listId: list.id, name: 'Pão', qtyMilli: 1000, unit: 'UN', unitPriceCents: 350, category: 'padaria', notes: null, checked: false, createdAt: list.createdAt, updatedAt: list.updatedAt };
+    const requests: string[] = [];
+    const api = createListsApi({
+      baseUrl: 'https://api.example.test',
+      tokenStore: { get: async () => 'secret', set: async () => {}, remove: async () => {} },
+      fetch: async (input) => {
+        const request = input as Request;
+        requests.push(`${request.method} ${new URL(request.url).pathname}`);
+        expect(request.headers.get('Authorization')).toBe('Bearer secret');
+        if (request.method === 'DELETE') return new Response(null, { status: 200 });
+        if (request.url.endsWith('/finalize')) return Response.json({ ...list, status: 'completed' });
+        const body = await request.json();
+        if (request.method === 'POST') expect(body).toMatchObject({ id: itemId, category: 'padaria' });
+        if (request.method === 'PATCH') expect(body).toEqual({ checked: true });
+        return Response.json({ ...item, ...body });
+      },
+    });
+    await expect(api.createItem(list.id, { id: itemId, name: 'Pão', qtyMilli: 1000, unit: 'UN', unitPriceCents: 350, category: 'padaria', notes: null })).resolves.toMatchObject(item);
+    await expect(api.updateItem(list.id, itemId, { checked: true })).resolves.toMatchObject({ checked: true });
+    await expect(api.deleteItem(list.id, itemId)).resolves.toBeUndefined();
+    await expect(api.finalize(list.id)).resolves.toMatchObject({ status: 'completed' });
+    expect(requests).toEqual([
+      `POST /lists/${list.id}/items`, `PATCH /lists/${list.id}/items/${itemId}`,
+      `DELETE /lists/${list.id}/items/${itemId}`, `POST /lists/${list.id}/finalize`,
+    ]);
+  });
 });
