@@ -21,7 +21,7 @@ Objetivo: entregar um percurso utilizável no Android — abrir o app, obter ide
 - [ ] **M-105 Lista e primeira mutação de item.** No detalhe, buscar lista e itens via TanStack Query; mostrar cabeçalho, total, grupos por categoria e estados vazio/carregando/erro. Criar item com formulário React Hook Form (nome, unidade UN/KG, quantidade/peso, preço opcional e categoria), validar regras do domínio/Zod e enviar com ID gerado no cliente; marcar/desmarcar por estado explícito via API. *Aceite:* após mutação, reconsulta à API mantém o item; atualizar a tela também mantém o item vindo do servidor; marcação atualiza total e progresso; erro da API reverte ou sinaliza a mutação; item marcado não muda de posição. Persistência após encerrar o app é M-301.
 - [ ] **M-106 Atualização ao vivo e retomada.** Conectar Socket.IO autenticado às listas acessíveis, aplicar eventos de item sem duplicar resposta REST e ordenar/reconciliar por `updatedAt`; ao voltar do background, refazer fetch e reinscrever salas. Exibir estado “Sincronizado”, “Sincronizando…” ou erro de conexão no detalhe. *Aceite:* dois dispositivos na mesma lista veem criação e marcação do outro sem recarregar; ao suspender e retomar o app, o estado converge com a API; reconexão não duplica itens.
 
-**Gate da Fase 1:** concluir o percurso em aparelho Android conectado: guest → Home real → criar lista → criar e marcar item → atualização em outro dispositivo → sair e reabrir com estado consistente. Registrar dispositivo/versão, passos e resultado. Persistência offline completa, conflitos da outbox, links de convite, telas finais e distribuição permanecem nas fases seguintes.
+**Gate da Fase 1:** concluir o percurso em aparelho Android conectado: guest → Home real → criar lista → criar e marcar item → atualização em outro dispositivo → sair e reabrir com estado consistente. Automatizar com Maestro o trecho guest → Home → criar lista → detalhe; validar manualmente a colaboração entre dois dispositivos e registrar dispositivo/versão, passos e resultado. Persistência offline completa, conflitos da outbox, links de convite, telas finais e distribuição permanecem nas fases seguintes.
 
 ## Fase 2 — Fluxos
 
@@ -29,7 +29,7 @@ Objetivo: entregar um percurso utilizável no Android — abrir o app, obter ide
 - [ ] **M-202** Compartilhar link/WhatsApp e entrar por deep link, incluindo erros; domínio proposto `cestaduo.app` sujeito a confirmação de controle.
 - [ ] **M-203** Renomear/excluir lista e aplicar permissões por papel.
 - [ ] **M-204** Finalizar compra e exibir histórico somente leitura.
-- [ ] **M-205** Implementar as seis referências visuais com componentes nativos, estados não ilustrados e acessibilidade; definir a função do botão flutuante da Home.
+- [ ] **M-205** Implementar as seis referências visuais com componentes nativos, estados não ilustrados e acessibilidade; omitir o botão flutuante da Home conforme a spec `home-screen`.
 
 ## Fase 3 — Offline e entrega
 

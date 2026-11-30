@@ -29,7 +29,7 @@ Usar pt-BR e formatos `R$ 1.234,56`, `0,756` e `dd/MM/aaaa`. Rótulos de referê
 
 As imagens são referências de aparência e composição. Textos e valores são exemplos; a marca d’água do gerador não faz parte do produto.
 
-- `CestaDuo - Home.png`: cabeçalho com marca verde e “+ NOVA LISTA”, seções de listas ativas e concluídas, cartões com progresso, data e valor, e botão flutuante “+”. O destino desse botão deve ser definido na implementação para evitar duplicar a ação de nova lista sem propósito.
+- `CestaDuo - Home.png`: cabeçalho com marca verde e “+ NOVA LISTA”, seções de listas ativas e concluídas, cartões com progresso, data e valor. A imagem inclui um botão flutuante “+”, que será omitido na implementação; a criação de lista fica no cabeçalho.
 - `CestaDuo - Lista de Compras.png`: cabeçalho com voltar, nome, sincronização e compartilhar; cartão de total estimado e progresso; itens agrupados; rodapé com finalizar e adicionar. Checkbox verde em itens marcados, nome riscado e lixeira na linha.
 - `CestaDuo - Adicionar Item.png`: formulário escuro com nome, quantidade, seletor UN/KG, preço por unidade, prévia do cálculo, chips de categoria, notas e ações “ADICIONAR E CONTINUAR” e “ADICIONAR”. Fechamento no cabeçalho.
 - `CestaDuo - Compartilhar Lista.png`: diálogo sobre a tela, texto explicativo, campo de link, copiar, WhatsApp e gerar novo link em destaque de atenção.

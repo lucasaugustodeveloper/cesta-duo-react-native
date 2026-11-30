@@ -25,7 +25,7 @@
 
 ## Qualidade
 
-Scripts atuais: `npx expo lint` e `npx tsc --noEmit`. Criar testes de domínio e sincronização antes de expandir os fluxos. Validar comportamento de plataforma em Android e iOS. Não há testes de produto configurados ainda.
+Scripts atuais: `npx expo lint`, `npx tsc --noEmit` e `pnpm test`. ESLint usa `eslint-config-expo`; Jest 30 com `jest-expo` está configurado para regras puras, React Native Testing Library 14 para componentes e estados de tela, e `expo-router/testing-library` para navegação. Os casos de teste ainda serão escritos. Usar respostas controladas da API nos testes automatizados; o percurso completo da Fase 1 será validado em Android com Maestro. Criar testes de domínio e sincronização antes de expandir os fluxos. Validar comportamento de plataforma em Android e iOS.
 
 ## Referências visuais
 
