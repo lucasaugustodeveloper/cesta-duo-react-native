@@ -41,3 +41,17 @@ As imagens são referências de aparência e composição. Textos e valores são
 Fundo azul-marinho muito escuro; cabeçalhos, cartões e diálogos em azul-acinzentado; campos mais escuros; verde para ações, progresso, seleção e valores; branco para texto principal e cinza azulado para texto secundário. Usar cantos arredondados, cartões espaçados, títulos fortes, rótulos de seção em caixa alta e números destacados. Os valores exatos de cor, contraste, medidas e tipografia devem ser medidos e definidos como tokens durante a implementação; imagens não são especificação de acessibilidade.
 
 Preservar regras funcionais não ilustradas: estado offline e pendências, campos opcionais, validações, acessibilidade, confirmação de lixeira e permissões. Não inferir novas categorias da amostra da lista finalizada; usar as categorias do domínio/API. O endereço visível na imagem de compartilhamento é ilustrativo e não comprova controle de domínio.
+
+## Tokens medidos — Fase 0
+
+Os seis PNGs de 375 px em `screenshot/` foram amostrados por frequência de cor. O fundo predominante é `#0F172A` e os cartões/diálogos usam `#1E293B`. O verde das ações varia entre `#17813E` e `#16A34A`; os tokens acessíveis estão em `src/theme/tokens.ts`. A barra branca com marca d'água no rodapé (`#F7F6F2`) não pertence ao produto, mas essa cor serve como texto claro.
+
+| Uso | Par de cores | Contraste |
+| --- | --- | --- |
+| Texto principal no fundo | `#F7F6F2` / `#0F172A` | 16,51:1 |
+| Texto principal no cartão | `#F7F6F2` / `#1E293B` | 13,53:1 |
+| Texto secundário no cartão | `#94A3B8` / `#1E293B` | 5,71:1 |
+| Destaque no fundo | `#22C55E` / `#0F172A` | 7,83:1 |
+| Texto branco no botão verde | `#FFFFFF` / `#15803D` | 5,02:1 |
+
+Esses pares atendem a WCAG AA para texto normal (4,5:1). Roboto segue como corpo e Lora como marca; o carregamento das fontes é tarefa de implementação da interface. Espaçamento, raios e alvo mínimo de 44 pontos têm valores iniciais centralizados para ajuste em aparelho.

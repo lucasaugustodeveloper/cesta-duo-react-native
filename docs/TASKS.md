@@ -6,9 +6,9 @@
 
 - [x] **M-001** Documentar produto e arquitetura alvo a partir do app Vue, separando proposta do estado real.
 - [x] **M-002** Confirmar os contratos documentados da API; implementar cliente sem alterar backend.
-- [ ] **M-003** Validar deep links, SQLite e armazenamento seguro na documentação SDK 58 e Expo Go.
-- [ ] **M-004** Medir e definir tokens do tema dark a partir dos seis screenshots; manter Roboto/Lora e validar contraste.
-- [ ] **M-005** Ajustar nome, slug, scheme, ícones e splash para Cesta Duo.
+- [x] **M-003** Validar deep links, SQLite e armazenamento seguro na documentação SDK 58 e Expo Go. Ver [validação](EXPO-SDK-58.md).
+- [x] **M-004** Medir e definir tokens do tema dark a partir dos seis screenshots; manter Roboto/Lora e validar contraste.
+- [x] **M-005** Ajustar nome, slug, scheme, ícones e splash para Cesta Duo.
 
 ## Fase 1 — Vertical slice
 
