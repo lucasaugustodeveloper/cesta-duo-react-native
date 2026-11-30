@@ -13,7 +13,7 @@ export const colors = {
 
 export const typography = {
   body: 'Roboto',
-  brand: 'Lora',
+  brand: 'Lora_700Bold',
 } as const;
 
 export const spacing = { xs: 4, sm: 8, md: 16, lg: 20, xl: 24 } as const;
